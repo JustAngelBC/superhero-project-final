@@ -1,0 +1,148 @@
+.checkout-shell {
+  margin: 34px auto 0;
+  max-width: 1120px;
+  padding: 0 22px;
+}
+
+.page-heading h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.checkout-layout {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  margin-top: 24px;
+}
+
+.checkout-form,
+.checkout-summary,
+.success-card {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 24px;
+}
+
+.checkout-form h2,
+.checkout-summary h2,
+.success-card h2 {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  margin: 0 0 18px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  font-weight: 900;
+  gap: 7px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'] {
+  background: var(--yellow-soft);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  font: inherit;
+  padding: 12px 14px;
+}
+
+.field-error {
+  background: #ffd4d4;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 7px 10px;
+}
+
+.payment-options {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.payment-options label {
+  align-items: center;
+  background: var(--yellow-soft);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+}
+
+.demo-note {
+  font-weight: 800;
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 120px;
+}
+
+.checkout-summary p,
+.totals p {
+  display: flex;
+  font-weight: 850;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.totals {
+  border-top: 3px solid var(--ink);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.total {
+  font-size: 1.28rem;
+}
+
+.success-card {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.success-card strong {
+  display: block;
+  font-size: 2.5rem;
+  margin: 12px 0 20px;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .checkout-layout,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}

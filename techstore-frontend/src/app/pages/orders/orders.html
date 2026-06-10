@@ -1,0 +1,40 @@
+<section class="orders-shell">
+  <div class="page-heading">
+    <p class="eyebrow">Pedidos</p>
+    <h1>Historial de compras</h1>
+    <span>Consulta tus selecciones de heroes y el detalle de cada pedido.</span>
+  </div>
+
+  @if (loading()) {
+    <p class="orders-empty">Cargando pedidos...</p>
+  } @else if (orders().length) {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+        <article class="order-card">
+          <header>
+            <div>
+              <p class="eyebrow">Orden #{{ order.id }}</p>
+              <h2>{{ order.created_at | date:'medium' }}</h2>
+            </div>
+            <strong>{{ order.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong>
+          </header>
+          <p class="ship-to">Envio a {{ order.customer_name }} - {{ order.city }}, {{ order.postal_code }}</p>
+          <div class="order-items">
+            @for (item of order.items; track item.id) {
+              <p><span>{{ item.quantity }} x {{ item.hero_name }}</span><strong>{{ item.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+            }
+          </div>
+          <footer>
+            <span>{{ order.status }}</span>
+            <span>Pago: {{ order.payment_method }}</span>
+          </footer>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="orders-empty">
+      <h2>No tienes pedidos todavia.</h2>
+      <a class="button" routerLink="/">Ir al catalogo</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,126 @@
+.site-shell {
+  padding: 18px clamp(16px, 4vw, 48px) 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.top-nav {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 8px 8px 0 var(--ink);
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.brand,
+.nav-links,
+.session-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 950;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  display: inline-flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.nav-links a {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 850;
+  padding: 9px 12px;
+  text-decoration: none;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+
+.cart-link strong {
+  background: var(--ink);
+  border-radius: 999px;
+  color: var(--yellow);
+  display: inline-block;
+  margin-left: 4px;
+  min-width: 24px;
+  padding: 2px 7px;
+  text-align: center;
+}
+
+.hello {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.toast {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 var(--ink);
+  font-weight: 850;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 18px;
+  position: fixed;
+  right: 22px;
+  top: 96px;
+  z-index: 30;
+}
+
+.toast.success {
+  background: #eaff8a;
+}
+
+.toast.error {
+  background: #ffd4d4;
+}
+
+.footer-pop {
+  align-items: center;
+  background: var(--ink);
+  color: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 60px;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .top-nav {
+    align-items: stretch;
+    border-radius: 28px;
+    flex-direction: column;
+  }
+
+  .brand,
+  .nav-links,
+  .session-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

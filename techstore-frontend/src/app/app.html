@@ -1,0 +1,42 @@
+<header class="site-shell">
+  <nav class="top-nav" aria-label="Navegacion principal">
+    <a class="brand" routerLink="/" aria-label="Superhero Project inicio">
+      <span class="brand-mark">SP</span>
+      <span>Superhero Project</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogo</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/favoritos" routerLinkActive="active">Favoritos</a>
+        <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
+        <a routerLink="/carrito" routerLinkActive="active" class="cart-link">Carrito <strong>{{ cart.itemCount() }}</strong></a>
+      }
+    </div>
+
+    <div class="session-actions">
+      @if (auth.isAuthenticated()) {
+        <span class="hello">Hola, {{ auth.user()?.name }}</span>
+        <button type="button" class="button small secondary" (click)="logout()">Salir</button>
+      } @else {
+        <a class="button small secondary" routerLink="/login">Login</a>
+        <a class="button small" routerLink="/registro">Crear cuenta</a>
+      }
+    </div>
+  </nav>
+</header>
+
+@if (notify.message()) {
+  <aside class="toast" [class.success]="notify.type() === 'success'" [class.error]="notify.type() === 'error'">
+    {{ notify.message() }}
+  </aside>
+}
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer-pop">
+  <strong>Superhero Project</strong>
+  <span>Catalogo, poderes, favoritos y pedidos de heroes con una vibra divertida.</span>
+</footer>

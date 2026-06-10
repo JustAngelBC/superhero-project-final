@@ -1,0 +1,102 @@
+<section class="checkout-shell">
+  <div class="page-heading">
+    <p class="eyebrow">Checkout</p>
+    <h1>Finaliza tu compra.</h1>
+    <span>Confirma tus datos, revisa el equipo de heroes y prepara tu pedido.</span>
+  </div>
+
+  @if (completedOrder(); as order) {
+    <article class="success-card">
+      <p class="eyebrow">Pedido confirmado</p>
+      <h2>Orden #{{ order.id }}</h2>
+      <p>Tu pedido fue confirmado correctamente. Te enviaremos la informacion de entrega al correo registrado.</p>
+      <strong>{{ order.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong>
+      <div class="success-actions">
+        <a class="button" routerLink="/pedidos">Ver mis pedidos</a>
+        <a class="button secondary" routerLink="/">Seguir comprando</a>
+      </div>
+    </article>
+  } @else {
+    <div class="checkout-layout">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="checkout-form">
+        <h2>Datos de entrega</h2>
+        <div class="form-grid">
+          <label>
+            Nombre completo
+            <input type="text" formControlName="customerName" placeholder="Tu nombre">
+            @if (isInvalid('customerName')) {
+              <small class="field-error">{{ fieldError('customerName') }}</small>
+            }
+          </label>
+          <label>
+            Email
+            <input type="email" formControlName="email" placeholder="correo@ejemplo.com">
+            @if (isInvalid('email')) {
+              <small class="field-error">{{ fieldError('email') }}</small>
+            }
+          </label>
+          <label>
+            Telefono
+            <input type="tel" formControlName="phone" placeholder="8888-8888">
+            @if (isInvalid('phone')) {
+              <small class="field-error">{{ fieldError('phone') }}</small>
+            }
+          </label>
+          <label>
+            Ciudad
+            <input type="text" formControlName="city" placeholder="San Jose">
+            @if (isInvalid('city')) {
+              <small class="field-error">{{ fieldError('city') }}</small>
+            }
+          </label>
+          <label class="wide">
+            Direccion
+            <input type="text" formControlName="address" placeholder="Calle, numero, referencias">
+            @if (isInvalid('address')) {
+              <small class="field-error">{{ fieldError('address') }}</small>
+            }
+          </label>
+          <label>
+            Codigo postal
+            <input type="text" formControlName="postalCode" placeholder="10101">
+            @if (isInvalid('postalCode')) {
+              <small class="field-error">{{ fieldError('postalCode') }}</small>
+            }
+          </label>
+        </div>
+
+        <h2>Metodo de pago</h2>
+        <div class="payment-options">
+          <label>
+            <input type="radio" value="card" formControlName="paymentMethod">
+            Tarjeta
+          </label>
+          <label>
+            <input type="radio" value="transfer" formControlName="paymentMethod">
+            Transferencia
+          </label>
+          <label>
+            <input type="radio" value="cash_on_delivery" formControlName="paymentMethod">
+            Pago contra entrega
+          </label>
+        </div>
+
+        <p class="demo-note">Tus datos se usan para preparar el pedido y coordinar la entrega.</p>
+        <button type="submit" class="button" [disabled]="saving()">{{ saving() ? 'Procesando...' : 'Confirmar compra' }}</button>
+      </form>
+
+      <aside class="checkout-summary">
+        <h2>Resumen</h2>
+        @for (item of cart.cart()?.items || []; track item.id) {
+          <p><span>{{ item.quantity }} x {{ item.hero.nombre }}</span><strong>{{ item.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        }
+        <div class="totals">
+          <p><span>Subtotal</span><strong>{{ cart.cart()?.summary?.subtotal | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+          <p><span>Envio</span><strong>{{ cart.cart()?.summary?.shipping | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+          <p><span>IVA</span><strong>{{ cart.cart()?.summary?.tax | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+          <p class="total"><span>Total</span><strong>{{ cart.cart()?.summary?.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        </div>
+      </aside>
+    </div>
+  }
+</section>

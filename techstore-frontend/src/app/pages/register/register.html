@@ -1,0 +1,36 @@
+<section class="auth-shell register-theme">
+  <div class="auth-art">
+    <p class="eyebrow">New customer</p>
+    <h1>Crea tu cuenta heroica.</h1>
+    <p>Guarda favoritos, revisa poderes y arma tu equipo de superheroes.</p>
+    <div class="signup-box" aria-hidden="true">
+      <span class="box-lid"></span>
+      <span class="box-face">
+        <i></i>
+        <i></i>
+      </span>
+      <strong>JOIN</strong>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-card">
+    <h2>Registro</h2>
+    <label>
+      Nombre
+      <input type="text" formControlName="name" placeholder="Tu nombre">
+    </label>
+    <label>
+      Email
+      <input type="email" formControlName="email" placeholder="correo@ejemplo.com">
+    </label>
+    <label>
+      contraseña
+      <input type="password" formControlName="password" placeholder="Minimo 8 caracteres">
+    </label>
+    @if (message()) {
+      <p class="form-message" [class.error]="isError()">{{ message() }}</p>
+    }
+    <button type="submit" class="button" [disabled]="loading()">{{ loading() ? 'Creando...' : 'Crear cuenta' }}</button>
+    <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesion</a></p>
+  </form>
+</section>

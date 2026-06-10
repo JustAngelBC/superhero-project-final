@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Audifonos cartoon">
+  <rect width="320" height="260" rx="36" fill="#fff6a8"/>
+  <path d="M78 130c0-58 44-96 82-96s82 38 82 96" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round"/>
+  <rect x="48" y="118" width="62" height="92" rx="24" fill="#ffe600" stroke="#111" stroke-width="8"/>
+  <rect x="210" y="118" width="62" height="92" rx="24" fill="#ffe600" stroke="#111" stroke-width="8"/>
+  <circle cx="130" cy="130" r="10" fill="#111"/>
+  <circle cx="190" cy="130" r="10" fill="#111"/>
+  <path d="M132 154c18 12 40 12 58 0" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+  <path d="M242 52l14 14M256 52l-14 14" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,73 @@
+<section class="hero-panel">
+  <div class="hero-copy">
+    <p class="eyebrow">Superhero Project</p>
+    <h1>Catalogo de superheroes.</h1>
+    <p>Explora heroes, revisa sus poderes, compara fortalezas y guarda tus favoritos en una experiencia visual estilo cartoon.</p>
+    <div class="hero-actions">
+      <a class="button" href="#catalogo">Ver heroes</a>
+      <a class="button secondary" routerLink="/favoritos">Mis favoritos</a>
+      <a class="button secondary" routerLink="/carrito">Mi carrito</a>
+    </div>
+  </div>
+
+  <div class="mascot-card" aria-hidden="true">
+    <div class="laptop-face">
+      <span class="eye"></span>
+      <span class="eye"></span>
+      <span class="smile"></span>
+    </div>
+    <span class="spark one">*</span>
+    <span class="spark two">+</span>
+    <strong>HERO ZONE!</strong>
+  </div>
+</section>
+
+<section id="catalogo" class="catalog-toolbar">
+  <div>
+    <p class="eyebrow">Catalogo</p>
+    <h2>Heroes destacados</h2>
+    <span>{{ status() }}</span>
+  </div>
+
+  <label class="search-box">
+    <span>Buscar</span>
+    <input type="search" placeholder="Superman, fuerza, velocidad..." (input)="setSearch($any($event.target).value)">
+  </label>
+</section>
+
+<div class="category-strip" aria-label="Universos">
+  <button type="button" [class.active]="selectedUniverse() === ''" (click)="setUniverse('')">Todo</button>
+  @for (universe of universes(); track universe.slug) {
+    <button type="button" [class.active]="selectedUniverse() === universe.slug" (click)="setUniverse(universe.slug)">
+      {{ universe.name }}
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="loading-pop">Cargando heroes...</p>
+}
+
+<section class="product-grid">
+  @for (hero of heroes(); track hero.id) {
+    <article class="product-card">
+      @if (hero.badge) {
+        <span class="badge">{{ hero.badge }}</span>
+      }
+      <a [routerLink]="['/heroe', hero.slug]" class="image-bubble">
+        <img [src]="imageUrl(hero)" [alt]="hero.nombre">
+      </a>
+      <div class="product-copy">
+        <p>{{ hero.universo }}</p>
+        <h3>{{ hero.nombre }}</h3>
+        <span class="power-line">{{ hero.poder }}</span>
+        <small>Resistencia: {{ hero.resistencia || 'Sin registrar' }}</small>
+      </div>
+      <div class="card-actions">
+        <a class="button secondary" [routerLink]="['/heroe', hero.slug]">Detalle</a>
+        <button type="button" class="button secondary" (click)="addToFavorites(hero)">Favorito</button>
+        <button type="button" class="button" (click)="addToCart(hero)">Agregar</button>
+      </div>
+    </article>
+  }
+</section>

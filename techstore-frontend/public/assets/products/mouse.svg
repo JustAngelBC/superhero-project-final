@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Mouse cartoon">
+  <rect width="320" height="260" rx="36" fill="#fff6a8"/>
+  <path d="M160 42c48 0 80 38 80 92v28c0 48-34 86-80 86s-80-38-80-86v-28c0-54 32-92 80-92z" fill="#fff" stroke="#111" stroke-width="8"/>
+  <path d="M160 50v70" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+  <rect x="146" y="78" width="28" height="44" rx="14" fill="#ffe600" stroke="#111" stroke-width="6"/>
+  <circle cx="130" cy="154" r="11" fill="#111"/>
+  <circle cx="190" cy="154" r="11" fill="#111"/>
+  <path d="M134 178c18 12 40 12 58 0" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+  <path d="M72 68l-20-20M248 68l20-20" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+</svg>

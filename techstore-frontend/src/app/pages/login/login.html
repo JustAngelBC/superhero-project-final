@@ -1,0 +1,27 @@
+<section class="auth-shell">
+  <div class="auth-art">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Entra a tu liga heroica.</h1>
+    <div class="bubble-face" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-card">
+    <h2>Iniciar sesion</h2>
+    <label>
+      Email
+      <input type="email" formControlName="email" placeholder="correo@ejemplo.com">
+    </label>
+    <label>
+      contraseña
+      <input type="password" formControlName="password" placeholder="Tu contraseña">
+    </label>
+    @if (error()) {
+      <p class="form-error">{{ error() }}</p>
+    }
+    <button type="submit" class="button" [disabled]="loading()">{{ loading() ? 'Entrando...' : 'Entrar' }}</button>
+    <p>¿No tienes cuenta? <a routerLink="/registro">Registrate aqui</a></p>
+  </form>
+</section>

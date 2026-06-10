@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+coverage/
+.angular/
+techstore-frontend/.angular/
+techstore-frontend/dist/
+techstore-frontend/node_modules/

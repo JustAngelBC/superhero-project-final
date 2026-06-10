@@ -1,0 +1,45 @@
+{
+  "name": "techstore-backend",
+  "version": "1.0.0",
+  "description": "Backend API para e-commerce de tecnologia",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "dev:frontend": "npm start --prefix techstore-frontend",
+    "dev:all": "concurrently -n BACKEND,FRONTEND -c yellow,cyan \"npm run dev\" \"npm run dev:frontend\"",
+    "start": "tsx --env-file=.env src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "create-db": "node --env-file=.env scripts/create-database.cjs",
+    "migrate": "tsx --env-file=.env ./node_modules/knex/bin/cli.js migrate:latest --knexfile knexfile.ts",
+    "migrate:rollback": "tsx --env-file=.env ./node_modules/knex/bin/cli.js migrate:rollback --knexfile knexfile.ts",
+    "seed": "tsx --env-file=.env ./node_modules/knex/bin/cli.js seed:run --knexfile knexfile.ts"
+  },
+  "keywords": [
+    "express",
+    "typescript",
+    "knex",
+    "postgresql",
+    "ecommerce"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.1.0",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.5.0",
+    "concurrently": "^10.0.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

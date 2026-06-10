@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Control gaming cartoon">
+  <rect width="320" height="260" rx="36" fill="#fff6a8"/>
+  <path d="M78 92h164c30 0 54 24 54 54v28c0 24-18 42-40 42-20 0-32-20-46-32H110c-14 12-26 32-46 32-22 0-40-18-40-42v-28c0-30 24-54 54-54z" fill="#fff" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M84 146h48M108 122v48" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="216" cy="134" r="13" fill="#ffe600" stroke="#111" stroke-width="6"/>
+  <circle cx="250" cy="156" r="13" fill="#ffe600" stroke="#111" stroke-width="6"/>
+  <circle cx="164" cy="152" r="12" fill="#111"/>
+  <path d="M136 62h48" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+</svg>

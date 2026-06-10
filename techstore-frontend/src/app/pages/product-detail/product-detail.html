@@ -1,0 +1,57 @@
+@if (loading()) {
+  <p class="page-status">Cargando heroe...</p>
+} @else if (hero(); as hero) {
+  <section class="detail-shell">
+    <a routerLink="/" class="back-link">Volver al catalogo</a>
+
+    <div class="product-hero-card">
+      <div class="detail-image">
+        @if (hero.badge) {
+          <span>{{ hero.badge }}</span>
+        }
+        <img [src]="imageUrl(hero)" [alt]="hero.nombre">
+      </div>
+
+      <div class="detail-copy">
+        <p class="eyebrow">{{ hero.universo }}</p>
+        <h1>{{ hero.nombre }}</h1>
+        <p>{{ hero.descripcion }}</p>
+        <strong class="detail-price">{{ hero.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong>
+
+        <div class="spec-grid">
+          <div>
+            <span>Poder</span>
+            <strong>{{ hero.poder }}</strong>
+          </div>
+          <div>
+            <span>Fortaleza</span>
+            <strong>{{ hero.fortaleza || 'Sin registrar' }}</strong>
+          </div>
+          <div>
+            <span>Resistencia</span>
+            <strong>{{ hero.resistencia || 'Sin registrar' }}</strong>
+          </div>
+          <div>
+            <span>Debilidad</span>
+            <strong>{{ hero.debilidad || 'Sin registrar' }}</strong>
+          </div>
+        </div>
+
+        <div class="quantity-box">
+          <span>Cantidad</span>
+          <button type="button" (click)="changeQuantity(-1)">-</button>
+          <strong>{{ quantity() }}</strong>
+          <button type="button" (click)="changeQuantity(1)">+</button>
+        </div>
+
+        <div class="detail-actions">
+          <button type="button" class="button" (click)="addToCart()">Agregar al carrito</button>
+          <button type="button" class="button secondary" (click)="addToFavorites()">Guardar favorito</button>
+        </div>
+        <small>{{ hero.stock }} paquetes disponibles</small>
+      </div>
+    </div>
+  </section>
+} @else {
+  <p class="page-status">No se encontro el heroe.</p>
+}

@@ -1,0 +1,47 @@
+<section class="cart-shell">
+  <div class="page-heading">
+    <p class="eyebrow">Carrito</p>
+    <h1>Tu equipo de heroes</h1>
+    <span>Arma tu seleccion y finaliza el pedido cuando este lista.</span>
+  </div>
+
+  @if (loading()) {
+    <p class="cart-empty">Cargando carrito...</p>
+  } @else if (cart.cart()?.items?.length) {
+    <div class="cart-layout">
+      <section class="cart-items">
+        @for (item of cart.cart()?.items; track item.id) {
+          <article class="cart-item">
+            <img [src]="imageUrl(item.hero.imagen_url)" [alt]="item.hero.nombre">
+            <div>
+              <p>{{ item.hero.badge || 'Hero pick' }}</p>
+              <h2>{{ item.hero.nombre }}</h2>
+              <small>{{ item.hero.poder }}</small>
+              <strong>{{ item.unit_price | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong>
+            </div>
+            <div class="qty-actions">
+              <button type="button" (click)="update(item.hero_id, item.quantity - 1)">-</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="update(item.hero_id, item.quantity + 1)">+</button>
+            </div>
+            <button type="button" class="remove" (click)="remove(item.hero_id)">Quitar</button>
+          </article>
+        }
+      </section>
+
+      <aside class="summary-card">
+        <h2>Resumen</h2>
+        <p><span>Subtotal</span><strong>{{ cart.cart()?.summary?.subtotal | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        <p><span>Envio</span><strong>{{ cart.cart()?.summary?.shipping | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        <p><span>IVA</span><strong>{{ cart.cart()?.summary?.tax | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        <p class="total"><span>Total</span><strong>{{ cart.cart()?.summary?.total | currency:'MXN':'symbol-narrow':'1.0-0' }}</strong></p>
+        <a class="button" routerLink="/checkout">Finalizar compra</a>
+      </aside>
+    </div>
+  } @else {
+    <div class="cart-empty">
+      <h2>Tu carrito esta esperando heroes.</h2>
+      <a class="button" routerLink="/">Volver al catalogo</a>
+    </div>
+  }
+</section>

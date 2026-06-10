@@ -1,0 +1,75 @@
+.favorites-shell {
+  margin: 34px auto 0;
+  max-width: 1120px;
+  padding: 0 22px;
+}
+
+.page-heading h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.favorite-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.favorite-card,
+.favorites-empty {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.favorite-card {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 170px minmax(0, 1fr);
+  padding: 16px;
+}
+
+.favorite-card img {
+  align-self: stretch;
+  background: var(--yellow-soft);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  max-height: 240px;
+  object-fit: contain;
+  padding: 8px;
+  width: 100%;
+}
+
+.favorite-card h2 {
+  font-size: 1.8rem;
+  letter-spacing: -0.05em;
+  margin: 0 0 10px;
+}
+
+.favorite-card p:not(.eyebrow) {
+  font-weight: 800;
+}
+
+.favorite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.favorites-empty {
+  margin-top: 24px;
+  padding: 30px;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .favorite-grid,
+  .favorite-card {
+    grid-template-columns: 1fr;
+  }
+}
